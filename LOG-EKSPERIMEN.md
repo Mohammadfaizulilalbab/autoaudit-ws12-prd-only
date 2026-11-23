@@ -144,3 +144,46 @@ Bagian ini ditulis agent setiap selesai satu iterasi: waktu, tujuan, file yang b
 - Masalah: pengukuran pertama memakai requestAnimationFrame dan macet karena panel browser sedang tersembunyi; diganti pengukuran berbasis microtask. Upload dua file ±500 KB membuat data tersimpan sekitar 1,5 MB karena isi file disimpan di versi dan di setiap revisi; dengan batas localStorage sekitar 5 MB, kira-kira 8 sampai 9 unggahan file sebesar itu sebelum muncul pesan "Gagal menyimpan". Sesuai asumsi PRD bahwa file dashboard kecil, ini tidak diubah.
 - File yang berubah: .github/workflows/deploy.yml, LOG-EKSPERIMEN.md.
 - Hasil build/test: `npm run build` lolos, `npm test` lolos 11 dari 11.
+
+### Revisi 1: tampilan mengikuti ACUAN-TAMPILAN.md
+
+- Mulai: 2026-11-23 08:34
+- Selesai: 2026-11-23 09:04
+- Tujuan: mengubah tampilan dan tata letak supaya mengikuti ACUAN-TAMPILAN.md (gaya AutoAudit asli) tanpa mengubah fitur, alur, validasi, dan teks pesan.
+- Yang diubah:
+  - Token: font Instrument Sans (Google Fonts, 400 sampai 700), warna, radius, ukuran tombol dan input sesuai bagian 2 acuan. Isi prompt, isi file, dan diff tetap monospace.
+  - Kerangka: sidebar 247 px berlatar #F9FAFB dengan logo teks "AutoAudit" dan "Tiruan untuk Worksheet 12", grup menu "Company" (CRM Pages) dan "Active Agent" (Saved Prompt, Continuous Audit), item aktif berlatar #F8FBFF dengan garis 2 px di tepi kanan, dan "Atur ulang data contoh" di bagian bawah. Di bawah 1024 px sidebar menjadi drawer dari tombol menu (Esc menutup, fokus kembali ke tombol). Top bar 70 px berisi judul halaman, panah kembali di halaman detail, select "Companies" di halaman daftar, dan pill profil "RP / Raka / System Implementor".
+  - CRM Pages: tabel dalam wadah putih radius 12 px dengan header PAGE, VERSIONS, UPDATED, AKSI; kolom PAGE berisi ikon dokumen, nama tebal biru, nama company, dan chip ID. Di bawah 720 px baris tabel bertumpuk dengan label kolom.
+  - Detail versi (judul top bar "Manage HTML"): kepala nama CRM Page + "#ID", kotak NOTES kuning untuk keterangan Upload, kartu versi dua bagian (thumbnail 160 x 100 dengan ikon file-code, nomor versi, pill status bertitik, nama file, baris "Ukuran / Diubah / Oleh") dan panel aksi abu 224 px berisi tombol kecil Upload dan Riwayat. Versi Published diberi garis kiri hijau.
+  - Saved Prompt: kartu per prompt dengan kotak ikon berwarna, pill "Active", company, judul 18 px, ID, cuplikan dua baris, metadata berikon (Diubah, Oleh, pemakaian audit), dan tombol bertumpuk "Edit" (gelap) dan "Riwayat" (outline).
+  - Edit Saved Prompt: dua kolom bergaris pemisah; kiri berisi Info Prompt (ID, Company, Status Active) dan kartu "Dipakai oleh Continuous Audit" dengan pill status dan keterangan berlatar biru muda; kanan berisi nama prompt besar dengan penghitung "n/120", tombol Batal (merah), Riwayat (outline), Simpan Perubahan (gelap), lalu textarea monospace minimal 480 px.
+  - Riwayat: kartu revisi di kiri (terpilih berlatar #F8FBFF dengan garis kiri primary), panel detail di kanan dengan tab pill "Bandingkan dengan isi saat ini" dan "Isi lengkap revisi #n"; diff + hijau (#ECFDF5/#047857) dan - merah (#FEF2F2/#B91C1C).
+  - Continuous Audit: tabel bergaya sama dengan CRM Pages.
+  - Modal: radius 16 px, kepala dengan judul 20 px dan tombol X, isi padding 24 px, tombol di kanan bawah, overlay hitam 45%. Peringatan Published kini merah muda dengan ikon segitiga. Toast: kartu putih dengan ikon berwarna di kanan atas.
+- Keputusan dan alasan:
+  - Konflik warna dengan PRD: primary #3A7BF0 dari acuan hanya 3,98:1 di atas putih (3,81:1 di #F9FAFB, 3,84:1 di #F8FBFF), di bawah WCAG AA 4,5:1 yang diminta PRD NFR-06. Sesuai instruksi revisi, acuan diikuti dan NFR-06 di PRD.md diberi pengecualian untuk warna ini. Pasangan warna lain dari acuan bernilai 4,83:1 ke atas.
+  - EVALUASI.md tidak diubah karena berisi hasil uji versi sebelum revisi, bukan aturan tampilan; mengubahnya berarti mengubah hasil evaluasi. README.md tidak memuat aturan warna, tipografi, atau tata letak. Entri iterasi 1 sampai 3 di log ini dibiarkan sebagai catatan historis.
+  - Label tombol dan judul mengikuti acuan ("Ubah" menjadi "Edit", "Ubah Saved Prompt" menjadi "Edit Saved Prompt", "Lihat riwayat" menjadi "Riwayat"). Teks pesan (toast, galat validasi, ringkasan, konfirmasi) tidak berubah; dicek dengan membandingkan semua string pesan sebelum dan sesudah. src/store.ts dan src/diff.ts tidak diubah.
+  - Tombol Batal di Edit Saved Prompt kembali ke daftar Saved Prompt tanpa menyimpan, supaya tidak ada tombol yang tidak berfungsi.
+  - Penghitung "n/120" disertai maxLength 120 pada nama prompt, karena penghitung tanpa batas akan menyesatkan. Validasi lama (wajib diisi, tidak hanya spasi) tetap.
+  - Pill "Active" tampil untuk semua prompt karena data tidak punya status prompt dan mengubah status di luar cakupan PRD.
+  - Chip ID memakai ID data apa adanya (crm-1, PRM-1001) supaya rute dan data tersimpan tetap kompatibel.
+  - Detail versi tetap halaman sendiri (diizinkan acuan 4.2), bukan modal.
+  - Prefix diff dan legenda memakai "-" sesuai acuan (sebelumnya "−").
+  - Toast diletakkan di kanan atas tepat di bawah top bar supaya tidak menutupi pill profil.
+  - Padding konten 16 px di bawah 768 px (acuan 24 px 32 px) supaya muat di 360 px tanpa scroll horizontal.
+  - Keterangan "Tidak dipakai audit" memakai warna kotak NOTES acuan (kuning muda) agar prompt duplikat tetap menonjol.
+  - Menambah dependensi lucide-react 1.77.0 untuk ikon Lucide yang diminta acuan.
+  - Input pencarian tidak dibuat karena acuan menyebutnya opsional dan aplikasi tidak punya fungsi pencarian.
+- Masalah yang ditemui:
+  - Drawer tidak tampil dan fokus tidak pindah saat diuji karena transisi CSS tertahan di frame awal ketika panel browser tersembunyi. Transisi dihapus sehingga drawer langsung tampil.
+  - Toast menutupi pill profil di kanan atas; digeser ke bawah top bar.
+  - Di 1280 px nama prompt terpotong bila dipaksa satu baris dengan tiga tombol; baris tombol kini turun ke bawah nama bila ruang kurang.
+- Pemeriksaan di browser (dev server port 5181, tab sendiri):
+  - 1280 px: semua halaman difoto dan dibandingkan dengan bagian 3 dan 4 acuan; font Instrument Sans termuat (document.fonts.check), sidebar 247 px, top bar 70 px, item aktif berwarna rgb(58,123,240) di latar rgb(248,251,255).
+  - 768 px dan 360 px: 11 rute tanpa scroll horizontal (scrollWidth sama dengan lebar layar, tidak ada elemen yang melewati tepi kanan); drawer terbuka, fokus ke menu pertama, Esc menutup, klik menu berpindah halaman dan menutup drawer.
+  - Alur tetap jalan dengan tampilan baru: Upload ke v2 Published (fokus di kolom ketik, tombol X membatalkan tanpa menyimpan, "v2" + Enter mengganti file, toast berhasil); simpan prompt dengan nama spasi ditolak dan fokus ke kolom; simpan PRM-1002 memunculkan pesan "belum dipakai Continuous Audit"; modal Kembalikan v2 di 360 px meminta ketik nomor versi.
+  - Data uji di localStorage dihapus, viewport dikembalikan, dev server dimatikan (port 5181 bebas).
+- Bagian yang belum sesuai acuan: lihat pesan akhir agent; ringkasnya baris tombol Edit Saved Prompt turun di bawah nama pada lebar di bawah sekitar 1400 px dan halaman itu satu kolom di bawah 1100 px, padding konten ponsel 16 px, tanpa input pencarian, chip ID bukan angka, status prompt statis "Active", thumbnail berupa ikon (tanpa pratinjau), font bergantung pada akses Google Fonts.
+- File yang berubah: index.html, package.json, package-lock.json, src/App.tsx, src/ui.tsx, src/CrmPages.tsx, src/Prompts.tsx, src/History.tsx, src/styles.css, PRD.md (NFR-06), LOG-EKSPERIMEN.md.
+- Hasil build/test: `npm test` lolos 11 dari 11; `npm run build` lolos (tsc tanpa error, JS 264,2 kB / gzip 82,3 kB, CSS 17,2 kB).

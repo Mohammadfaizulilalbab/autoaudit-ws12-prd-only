@@ -1,3 +1,4 @@
+import { RotateCcw } from 'lucide-react'
 import { useMemo, useState, type ReactNode } from 'react'
 import { useApp } from './app-context'
 import { collapse, diffLines } from './diff'
@@ -5,7 +6,7 @@ import {
   actionLabel, auditImpactMessage, byteSize, current, formatSize, formatTime, restoreRevision, revisionsOf, sameSnapshot,
   type Kind,
 } from './store'
-import { ConfirmDialog, StatusBadge, Summary } from './ui'
+import { ConfirmDialog, Pill, StatusBadge, Summary, Warning } from './ui'
 
 export function History({ kind, id }: { kind: Kind; id: string }) {
   const { state, commit, notify } = useApp()
@@ -14,6 +15,7 @@ export function History({ kind, id }: { kind: Kind; id: string }) {
   // awalnya pilih revisi terbaru yang berbeda dari isi saat ini, supaya perbandingan langsung berguna
   const [selectedId, setSelectedId] = useState(() => (revs.find((r) => !sameSnapshot(r, cur)) ?? revs[0])?.id)
   const [confirming, setConfirming] = useState(false)
+  const [tab, setTab] = useState<'diff' | 'isi'>('diff')
   const sel = revs.find((r) => r.id === selectedId) ?? revs[0]
 
   const prompt = kind === 'prompt' ? state.prompts.find((p) => p.id === id) : undefined
@@ -38,57 +40,66 @@ export function History({ kind, id }: { kind: Kind; id: string }) {
 
   return (
     <>
-      <p className="crumbs">
-        {prompt
-          ? <a href={`#/prompt/${id}`}>← Kembali ke halaman ubah prompt</a>
-          : <a href={`#/crm/${page!.id}`}>← Kembali ke {page!.name}</a>}
-      </p>
-      <h1>{prompt ? `Riwayat prompt: ${prompt.name}` : `Riwayat file: ${page!.name} ${label}`}</h1>
-      <p className="muted">
-        {prompt ? <>ID <span className="mono">{prompt.id}</span>. </> : <><StatusBadge status={version!.status} /> File saat ini <span className="mono">{version!.fileName}</span>. </>}
-        Revisi tidak bisa diubah atau dihapus.
-      </p>
+      <div className="detail-head">
+        <h2>{prompt ? prompt.name : `${page!.name} ${label}`}</h2>
+        <p className="cell-sub">
+          {prompt
+            ? <>ID <span className="mono">{prompt.id}</span>.</>
+            : <><StatusBadge status={version!.status} /> File saat ini <span className="mono">{version!.fileName}</span>.</>}
+          {' '}Revisi tidak bisa diubah atau dihapus.
+        </p>
+      </div>
 
       <div className="history">
         <section aria-labelledby="daftar-revisi">
-          <h2 id="daftar-revisi">Daftar revisi ({revs.length})</h2>
+          <h3 id="daftar-revisi" className="section-title">Daftar revisi ({revs.length})</h3>
           <ul className="rev-list">
             {revs.map((r) => (
               <li key={r.id}>
                 <button className="rev" aria-pressed={r.id === sel.id} onClick={() => setSelectedId(r.id)}>
                   <span><strong>Revisi #{r.seq}</strong> · {actionLabel(r)}</span>
-                  <span className="muted small">{formatTime(r.at)} · {r.by}</span>
-                  {sameSnapshot(r, cur) && <span className="badge badge-current">Sama dengan isi saat ini</span>}
+                  <span className="rev-time">{formatTime(r.at)} · {r.by}</span>
+                  {sameSnapshot(r, cur) && <Pill tone="neutral">Sama dengan isi saat ini</Pill>}
                 </button>
               </li>
             ))}
           </ul>
         </section>
 
-        <section aria-labelledby="detail-revisi" className="rev-detail card">
-          <h2 id="detail-revisi">Revisi #{sel.seq}: {actionLabel(sel)}</h2>
-          <dl className="meta">
+        <section aria-labelledby="detail-revisi" className="card rev-detail">
+          <h3 id="detail-revisi">Revisi #{sel.seq}: {actionLabel(sel)}</h3>
+          <dl className="kv">
             <div><dt>Waktu</dt><dd>{formatTime(sel.at)}</dd></div>
             <div><dt>Pengubah</dt><dd>{sel.by}</dd></div>
             <div><dt>{prompt ? 'Nama prompt' : 'File'}</dt><dd className={prompt ? '' : 'mono'}>{sel.title}{size(sel.content)}</dd></div>
           </dl>
           <div className="actions">
-            <button className={isPublished ? 'danger' : 'primary'} disabled={identical} onClick={() => setConfirming(true)}>
-              Kembalikan revisi #{sel.seq}
+            <button className={isPublished ? 'btn btn-danger' : 'btn btn-primary'} disabled={identical} onClick={() => setConfirming(true)}>
+              <RotateCcw size={16} aria-hidden /> Kembalikan revisi #{sel.seq}
             </button>
-            {identical && <span className="muted small">Isi revisi ini sama dengan isi saat ini.</span>}
+            {identical && <span className="rev-time">Isi revisi ini sama dengan isi saat ini.</span>}
           </div>
 
-          <h3>Perbandingan dengan isi saat ini</h3>
-          {sel.title !== cur.title && (
-            <p>{prompt ? 'Nama prompt' : 'Nama file'} berbeda: revisi #{sel.seq} “{sel.title}”, saat ini “{cur.title}”.</p>
-          )}
-          <DiffView from={sel.content} to={cur.content} seq={sel.seq} />
-
-          <details>
-            <summary>Lihat isi lengkap revisi #{sel.seq}</summary>
-            <pre className="code">{sel.content}</pre>
-          </details>
+          <div className="tabs" role="tablist" aria-label="Tampilan revisi">
+            <button role="tab" id="tab-banding" className="tab" aria-selected={tab === 'diff'} aria-controls="panel-revisi" onClick={() => setTab('diff')}>
+              Bandingkan dengan isi saat ini
+            </button>
+            <button role="tab" id="tab-isi" className="tab" aria-selected={tab === 'isi'} aria-controls="panel-revisi" onClick={() => setTab('isi')}>
+              Isi lengkap revisi #{sel.seq}
+            </button>
+          </div>
+          <div id="panel-revisi" role="tabpanel" aria-labelledby={tab === 'diff' ? 'tab-banding' : 'tab-isi'}>
+            {tab === 'diff' ? (
+              <>
+                {sel.title !== cur.title && (
+                  <p className="legend">{prompt ? 'Nama prompt' : 'Nama file'} berbeda: revisi #{sel.seq} “{sel.title}”, saat ini “{cur.title}”.</p>
+                )}
+                <DiffView from={sel.content} to={cur.content} seq={sel.seq} />
+              </>
+            ) : (
+              <pre className="code">{sel.content}</pre>
+            )}
+          </div>
         </section>
       </div>
 
@@ -102,10 +113,10 @@ export function History({ kind, id }: { kind: Kind; id: string }) {
           onCancel={() => setConfirming(false)}
         >
           {isPublished && (
-            <div className="warning">
+            <Warning>
               <strong>Versi ini sedang tayang.</strong> {label} berstatus Published dan sedang dibaca client. Begitu
               dikonfirmasi, client langsung melihat isi dari revisi #{sel.seq}.
-            </div>
+            </Warning>
           )}
           <Summary rows={[
             ...targetRows,
@@ -128,12 +139,12 @@ function DiffView({ from, to, seq }: { from: string; to: string; seq: number }) 
   const items = useMemo(() => collapse(lines), [lines])
   const added = lines.filter((l) => l.type === 'add').length
   const removed = lines.filter((l) => l.type === 'del').length
-  if (!added && !removed) return <p className="muted">Tidak ada perbedaan isi.</p>
+  if (!added && !removed) return <p className="legend">Tidak ada perbedaan isi.</p>
   return (
     <>
-      <p className="legend small">
+      <p className="legend">
         <span className="tag-add">+ {added} baris ditambah</span> ada di isi saat ini, tidak ada di revisi #{seq}.{' '}
-        <span className="tag-del">− {removed} baris dihapus</span> ada di revisi #{seq}, tidak ada di isi saat ini.
+        <span className="tag-del">- {removed} baris dihapus</span> ada di revisi #{seq}, tidak ada di isi saat ini.
       </p>
       <ol className="diff">
         {items.map((it, i) =>
@@ -141,7 +152,7 @@ function DiffView({ from, to, seq }: { from: string; to: string; seq: number }) 
             <li key={i} className="gap">… {it.count} baris sama disembunyikan …</li>
           ) : (
             <li key={i} className={it.type}>
-              <span className="mark" aria-hidden="true">{it.type === 'add' ? '+' : it.type === 'del' ? '−' : ' '}</span>
+              <span className="mark" aria-hidden="true">{it.type === 'add' ? '+' : it.type === 'del' ? '-' : ' '}</span>
               {it.type !== 'same' && <span className="sr-only">{it.type === 'add' ? 'Ditambah: ' : 'Dihapus: '}</span>}
               {it.text || ' '}
             </li>

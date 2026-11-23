@@ -1,3 +1,4 @@
+import { TriangleAlert, X } from 'lucide-react'
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import type { Status } from './store'
 
@@ -16,8 +17,10 @@ export function Modal({ title, onClose, children }: { title: string; onClose: ()
   }, [])
   return (
     <dialog ref={ref} className="modal" aria-labelledby={titleId} onCancel={(e) => { e.preventDefault(); onClose() }}>
-      <h2 id={titleId}>{title}</h2>
+      <div className="modal-head"><h2 id={titleId}>{title}</h2></div>
       {children}
+      {/* Tombol X diletakkan terakhir di DOM supaya fokus awal tetap jatuh ke isian atau tombol Batal */}
+      <button type="button" className="icon-btn modal-x" aria-label="Tutup" onClick={onClose}><X size={18} aria-hidden /></button>
     </dialog>
   )
 }
@@ -40,29 +43,58 @@ export function ConfirmDialog({ title, confirmLabel, typeToConfirm, danger, onCo
   return (
     <Modal title={title} onClose={onCancel}>
       <form onSubmit={(e) => { e.preventDefault(); if (ok) onConfirm() }}>
-        {children}
-        {typeToConfirm && (
-          <div className="field">
-            <label htmlFor={inputId}>
-              Ketik <strong className="mono">{typeToConfirm}</strong> untuk mengonfirmasi
-            </label>
-            <input id={inputId} value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" spellCheck={false} />
-          </div>
-        )}
-        <div className="actions end">
-          <button type="button" onClick={onCancel}>Batal</button>
-          <button type="submit" className={danger ? 'danger' : 'primary'} disabled={!ok}>{confirmLabel}</button>
+        <div className="modal-body">
+          {children}
+          {typeToConfirm && (
+            <div className="field">
+              <label htmlFor={inputId}>
+                Ketik <strong className="mono">{typeToConfirm}</strong> untuk mengonfirmasi
+              </label>
+              <input id={inputId} value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" spellCheck={false} />
+            </div>
+          )}
+        </div>
+        <div className="modal-foot">
+          <button type="button" className="btn" onClick={onCancel}>Batal</button>
+          <button type="submit" className={danger ? 'btn btn-danger' : 'btn btn-primary'} disabled={!ok}>{confirmLabel}</button>
         </div>
       </form>
     </Modal>
   )
 }
 
+export function Pill({ tone, children }: { tone: 'green' | 'neutral'; children: ReactNode }) {
+  return (
+    <span className={`pill pill-${tone}`}>
+      <span className="dot" aria-hidden="true" />
+      {children}
+    </span>
+  )
+}
+
 export function StatusBadge({ status }: { status: Status }) {
   return (
-    <span className={`badge badge-${status.toLowerCase()}`}>
+    <Pill tone={status === 'Published' ? 'green' : 'neutral'}>
       {status === 'Published' ? 'Published (tayang)' : status}
-    </span>
+    </Pill>
+  )
+}
+
+export function Warning({ children }: { children: ReactNode }) {
+  return (
+    <div className="warning">
+      <TriangleAlert size={18} aria-hidden />
+      <p>{children}</p>
+    </div>
+  )
+}
+
+export function Notes({ children }: { children: ReactNode }) {
+  return (
+    <div className="notes">
+      <p className="notes-label">Notes</p>
+      <p>{children}</p>
+    </div>
   )
 }
 

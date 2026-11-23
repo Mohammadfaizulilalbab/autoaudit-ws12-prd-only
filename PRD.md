@@ -186,7 +186,7 @@ Halaman riwayat:
 
 ### NFR-06: Accessibility
 - Semua aksi bisa dilakukan dengan keyboard. Modal menahan fokus di dalamnya dan bisa ditutup dengan Esc.
-- Kontras teks memenuhi WCAG AA.
+- Kontras teks memenuhi WCAG AA, kecuali warna primary #3A7BF0 yang ditetapkan ACUAN-TAMPILAN.md untuk tombol utama, teks menu aktif, tautan, dan nama CRM Page (rasio sekitar 3,8 sampai 4,0:1 terhadap latar putih atau terang). Pengecualian ini ditambahkan pada Revisi 1 (23 November 2026) supaya warna sama dengan AutoAudit asli; tampilan, warna, dan tipografi lain mengikuti ACUAN-TAMPILAN.md.
 
 ### NFR-07: Teknologi dan hosting
 - Dibangun dengan React, Vite, dan TypeScript.
