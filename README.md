@@ -21,6 +21,8 @@ Semua data fiktif dan disimpan di localStorage browser. Aplikasi tidak terhubung
 | File | Isi |
 |---|---|
 | `PRD.md` | Satu-satunya dokumen yang diberikan ke agent |
+| `ACUAN-TAMPILAN.md` | Acuan tampilan AutoAudit untuk revisi 1, identik di kedua repo |
+| `EVALUASI.md`, `EVALUASI-REVISI1.md` | Hasil evaluasi independen pertama dan setelah revisi 1 |
 | `LOG-EKSPERIMEN.md` | Prompt verbatim, jeda, waktu kerja, dan catatan setiap iterasi agent |
 | `src/` | Kode aplikasi (React, Vite, TypeScript) |
 | `.github/workflows/deploy.yml` | Workflow GitHub Pages yang dibuat agent |
@@ -33,17 +35,20 @@ Eksperimen A dan B memakai AI yang sama, yaitu Claude Code dengan model Claude O
 
 ## Hasil evaluasi
 
-Kedua situs diuji oleh agent evaluator terpisah dengan checklist yang sama, berdasarkan PRD yang sama. Detail bukti per butir ada di `EVALUASI.md`.
+Kedua situs diuji oleh agent evaluator terpisah dengan checklist yang sama, berdasarkan PRD yang sama. Evaluasi pertama dilakukan pada 21 November 2026 (`EVALUASI.md`). Evaluasi kedua dilakukan pada 5 Desember 2026, setelah revisi 1: tampilan diubah mengikuti `ACUAN-TAMPILAN.md` dan warna primary diganti #2C5BBF (`EVALUASI-REVISI1.md`).
 
-| Kelompok | A: PRD Only | B: PRD + Skill |
-|---|---|---|
-| Kriteria penerimaan PRD (lulus dari 11) | 11 | 11 |
-| Kelengkapan fitur (dari 6) | 6 | 5,5 |
-| Kesesuaian UX (dari 8) | 7,5 | 8 |
-| Konsistensi desain (dari 6) | 5,5 | 6 |
-| Test otomatis yang lolos | 11 | 65 |
-| Prompt revisi dari peneliti | 0 | 0 |
-| Waktu kerja aktif agent | sekitar 18 menit | sekitar 25 menit |
+| Kelompok | A: evaluasi 1 | A: revisi 1 | B: evaluasi 1 | B: revisi 1 |
+|---|---|---|---|---|
+| Kriteria penerimaan PRD (lulus dari 11) | 11 | 11 | 11 | 11 |
+| Kelengkapan fitur (dari 6) | 6 | 6 | 5,5 | 5,5 |
+| Kesesuaian UX (dari 8) | 7,5 | 7,5 | 8 | 8 |
+| Konsistensi desain (dari 6) | 5,5 | 5 | 6 | 5,5 |
+| Kemiripan dengan AutoAudit (dari 8) | belum dinilai | 8 | belum dinilai | 8 |
+| Test otomatis yang lolos | 11 | 11 | 65 | 65 |
+| Prompt revisi dari peneliti | 0 | 1 | 0 | 1 |
+| Waktu kerja aktif agent | sekitar 18 menit | ditambah sekitar 30 menit | sekitar 25 menit | ditambah sekitar 37 menit |
+
+Konsistensi desain turun 0,5 di kedua aplikasi karena tombol Batal di form prompt berwarna merah, sesuai AutoAudit asli dan acuan tampilan. Soal warna biru, agent B sendiri sudah memakai biru yang memenuhi WCAG AA karena dokumennya mewajibkan kontras itu, sedangkan agent A menambahkan pengecualian di PRD. Peneliti kemudian mengganti biru di kedua aplikasi ke #2C5BBF.
 
 ## Menjalankan di komputer sendiri
 

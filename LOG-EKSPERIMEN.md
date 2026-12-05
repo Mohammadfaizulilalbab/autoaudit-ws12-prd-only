@@ -87,6 +87,10 @@ Verifikasi ulang oleh peneliti, 2026-12-05 (folder sudah dipindah ke `College Th
 
 2026-12-05: atas keputusan pemilik produk, warna primary diganti dari #3A7BF0 ke #2C5BBF supaya kontras teks memenuhi WCAG AA (3,98:1 menjadi 6,26:1 terhadap putih). Perubahan ini dikerjakan langsung oleh peneliti, sama persis untuk Eksperimen A dan B, dan tidak dihitung sebagai prompt revisi. Di repo ini yang berubah: token `--primary`, bayangan menu aktif, warna ikon biru di `src/styles.css`, tabel warna di `ACUAN-TAMPILAN.md`, dan kalimat pengecualian kontras di PRD.md NFR-06 yang dikembalikan ke "Kontras teks memenuhi WCAG AA." sehingga PRD.md kembali identik dengan Eksperimen B.
 
+### Evaluasi independen setelah revisi 1
+
+2026-12-05, 09.05 sampai 09.21 WIB, setelah revisi 1 dan penggantian warna di-deploy. Evaluator yang sama menguji situs A dan B dengan checklist yang sama ditambah 8 butir kemiripan dengan AutoAudit. Hasil: kriteria penerimaan PRD A 11/11 dan B 11/11, kemiripan A 8/8 dan B 8/8, tanpa butir Fail. Skor total A 37,5 dari 39 dan B 38 dari 39. Detail ada di `EVALUASI-REVISI1.md`. Tidak ada prompt revisi lanjutan, sehingga jumlah revisi berhenti di 1 untuk kedua eksperimen.
+
 ## Iterasi agent
 
 Bagian ini ditulis agent setiap selesai satu iterasi: waktu, tujuan, file yang berubah, masalah, dan hasil build/test.
