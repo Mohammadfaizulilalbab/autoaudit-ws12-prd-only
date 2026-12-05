@@ -9,7 +9,7 @@
   --text-body: #374151;
   --text-muted: #4b5563;
   --text-meta: #475569;
-  --primary: #3a7bf0;
+  --primary: #2c5bbf;
   --primary-strong: #2c5bbf;
   --nav-active-bg: #f8fbff;
   --dark: #111827;
@@ -75,7 +75,7 @@ svg { flex: none; }
 .nav-item:hover { background: var(--surface); color: var(--text-strong); }
 .nav-item[aria-current='page'] {
   background: var(--nav-active-bg); color: var(--primary); font-weight: 600;
-  box-shadow: rgb(58 123 240 / 0.08) 0 4px 10px;
+  box-shadow: rgb(44 91 191 / 0.08) 0 4px 10px;
 }
 .nav-item[aria-current='page']::after {
   content: ''; position: absolute; top: 0; bottom: 0; right: -16px; width: 2px; background: var(--primary);
@@ -236,7 +236,7 @@ select, input { min-height: 38px; padding: 7px 10px; }
 }
 .prompt-side { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: none; }
 .icon-box { width: 48px; height: 48px; border-radius: 8px; display: grid; place-items: center; color: #fff; }
-.tone-0 { background: #ef4444; } .tone-1 { background: #3a7bf0; } .tone-2 { background: #eab308; }
+.tone-0 { background: #ef4444; } .tone-1 { background: #2c5bbf; } .tone-2 { background: #eab308; }
 .tone-3 { background: #10b981; } .tone-4 { background: #8b5cf6; } .tone-5 { background: #111827; }
 .prompt-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .company { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text-meta); }

@@ -33,12 +33,14 @@ Instrument Sans (Google Fonts, bobot 400, 500, 600, 700) untuk semua teks antarm
 | text-body | #374151 | Teks tombol outline, teks umum |
 | text-muted | #4B5563 | Menu tidak aktif, label grup sidebar |
 | text-meta | #475569 | Metadata kecil, pill netral |
-| primary | #3A7BF0 | Tombol utama, teks menu aktif, tautan, nama CRM Page |
+| primary | #2C5BBF | Tombol utama, teks menu aktif, tautan, nama CRM Page |
 | primary-strong | #2C5BBF | Tombol utama di dalam kartu besar (seperti "Add New Version"), dengan bayangan rgba(38,96,190,0.6) 0 8px 15px -5px |
-| nav-active-bg | #F8FBFF | Latar menu aktif, dengan bayangan rgba(58,123,240,0.08) 0 4px 10px |
+| nav-active-bg | #F8FBFF | Latar menu aktif, dengan bayangan rgba(44,91,191,0.08) 0 4px 10px |
 | dark | #111827 | Tombol Edit dan Simpan Perubahan (latar gelap, teks putih) |
 | danger | #DC2626 (perkiraan) | Tombol Batal di form prompt dan aksi berbahaya |
 | panel | #F3F4F6 | Panel aksi di sisi kanan kartu versi, header tabel |
+
+Perubahan 5 Desember 2026: AutoAudit asli memakai #3A7BF0 sebagai primary, tetapi kontrasnya terhadap putih hanya 3,98:1, di bawah WCAG AA (4,5:1) yang diminta PRD NFR-06. Atas keputusan pemilik produk, primary diganti #2C5BBF (6,26:1 terhadap putih), biru tua yang juga dipakai AutoAudit.
 
 ### 2.3 Pill status
 

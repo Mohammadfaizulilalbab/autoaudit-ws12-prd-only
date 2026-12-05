@@ -83,6 +83,10 @@ Agent A menyelesaikan revisi 1 pada 2026-11-23 09:04 WIB (commit "Revisi 1: ubah
 
 Verifikasi ulang oleh peneliti, 2026-12-05 (folder sudah dipindah ke `College Thing/Rekayasa Interaksi/ws12_vibecode`): `npm ci` berhasil, `npm test` 11 dari 11 test lolos, `npm run build` berhasil.
 
+### Perubahan warna primary oleh peneliti
+
+2026-12-05: atas keputusan pemilik produk, warna primary diganti dari #3A7BF0 ke #2C5BBF supaya kontras teks memenuhi WCAG AA (3,98:1 menjadi 6,26:1 terhadap putih). Perubahan ini dikerjakan langsung oleh peneliti, sama persis untuk Eksperimen A dan B, dan tidak dihitung sebagai prompt revisi. Di repo ini yang berubah: token `--primary`, bayangan menu aktif, warna ikon biru di `src/styles.css`, tabel warna di `ACUAN-TAMPILAN.md`, dan kalimat pengecualian kontras di PRD.md NFR-06 yang dikembalikan ke "Kontras teks memenuhi WCAG AA." sehingga PRD.md kembali identik dengan Eksperimen B.
+
 ## Iterasi agent
 
 Bagian ini ditulis agent setiap selesai satu iterasi: waktu, tujuan, file yang berubah, masalah, dan hasil build/test.
