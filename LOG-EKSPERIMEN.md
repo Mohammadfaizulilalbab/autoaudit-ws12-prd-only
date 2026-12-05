@@ -77,6 +77,12 @@ Aturan eksperimen tetap sama, dengan dua perubahan:
 Sebelum selesai, pastikan npm test dan npm run build lolos, lalu periksa tampilan di browser pada lebar 360, 768, dan 1280 px. Pesan terakhirmu berisi: ringkasan perubahan, hasil build dan test, serta bagian yang belum sesuai acuan.
 ```
 
+### Revisi 1 selesai dan verifikasi peneliti
+
+Agent A menyelesaikan revisi 1 pada 2026-11-23 09:04 WIB (commit "Revisi 1: ubah tampilan mengikuti acuan AutoAudit"), sekitar 30 menit setelah prompt revisi dikirim. Agent mencatat satu keputusan penting: warna primary #3A7BF0 dari acuan hanya berkontras sekitar 3,8 sampai 4,0:1 terhadap putih, di bawah WCAG AA, dan ia menambahkan pengecualian itu di PRD.md NFR-06.
+
+Verifikasi ulang oleh peneliti, 2026-12-05 (folder sudah dipindah ke `College Thing/Rekayasa Interaksi/ws12_vibecode`): `npm ci` berhasil, `npm test` 11 dari 11 test lolos, `npm run build` berhasil.
+
 ## Iterasi agent
 
 Bagian ini ditulis agent setiap selesai satu iterasi: waktu, tujuan, file yang berubah, masalah, dan hasil build/test.
